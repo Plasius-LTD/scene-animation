@@ -427,6 +427,50 @@ describe("scene animation manifest validation", () => {
     ]);
   });
 
+  describe("clip time bounds", () => {
+    function manifestWithTimes(durationMs: number, times: number[], loop: boolean): SceneAnimationManifest {
+      return {
+        ...baseManifest,
+        clips: [{
+          ...baseManifest.clips[0]!,
+          loop,
+          durationMs,
+          frames: times.map((timeMs) => ({ timeMs, value: [0, 0, 0] })),
+        }],
+      };
+    }
+
+    it.each([true, false])("accepts repeated and fractional endpoints with loop=%s", (loop) => {
+      const manifest = manifestWithTimes(1000.5, [0, 0.25, 1000.5, 1000.5], loop);
+      expect(validateSceneAnimationManifest(manifest).valid).toBe(true);
+      expect(resolveSceneAnimationClip({ manifest, clipId: "walk" }).value?.clip).toEqual(manifest.clips[0]);
+    });
+
+    it.each([true, false])("reports every frame past the duration with loop=%s", (loop) => {
+      const manifest = manifestWithTimes(1000, [0, 1000, 1000.25, 1001], loop);
+      const result = validateSceneAnimationManifest(manifest);
+      expect(result.valid).toBe(false);
+      expect(result.issues).toEqual([
+        expect.objectContaining({ code: "invalid-value", path: "$.clips[0].frames[2].timeMs" }),
+        expect.objectContaining({ code: "invalid-value", path: "$.clips[0].frames[3].timeMs" }),
+      ]);
+    });
+
+    it.each([0, -1, NaN, Infinity])("skips the upper bound for invalid duration %s", (duration) => {
+      const result = validateSceneAnimationManifest(manifestWithTimes(duration, [1001], false));
+      expect(result.issues).toEqual([
+        expect.objectContaining({ code: "invalid-value", path: "$.clips[0].durationMs" }),
+      ]);
+    });
+
+    it("keeps the original diagnostic for a nonfinite time", () => {
+      const result = validateSceneAnimationManifest(manifestWithTimes(1000, [Infinity], false));
+      expect(result.issues).toEqual([
+        expect.objectContaining({ code: "invalid-type", path: "$.clips[0].frames[0].timeMs" }),
+      ]);
+    });
+  });
+
   it("invalidates a non-monotonic frame sequence", () => {
     const invalid = validateSceneAnimationManifest({
       ...baseManifest,

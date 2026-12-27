@@ -12,7 +12,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
   - (placeholder)
 
 - **Changed**
-  - (placeholder)
+  - The next pre-1.0 minor release rejects scene clip frames later than the clip duration. Exact endpoints, repeated times and fractional milliseconds remain valid.
 
 - **Fixed**
   - (placeholder)

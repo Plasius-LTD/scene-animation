@@ -5,3 +5,4 @@
 - [ADR-0003: Hosted OIDC Package Publication](./adr-0003-hosted-oidc-package-publication.md)
 
 - [ADR-0004: Trusted self-hosted CI](./adr-0004-trusted-self-hosted-ci.md)
+- [ADR 0005: Scene clip frame times](./adr-0005-clip-frame-times.md)
