@@ -25,6 +25,23 @@ This package follows site-side rollout control:
 - `gpu-demo.animation-adventure.enabled`
 - `gpu-demo.animation-adventure.professional.enabled`
 
+The site evaluates `scene.animation.management-v1.enabled` for animation
+management adoption. Validation always applies. When the control is disabled
+or unavailable, retain the existing host fallback. For rollback, disable
+adoption and restore the prior validated consumer version.
+
+## Clip frame times
+
+In the next pre-1.0 minor release, scene clip frame times must fall within
+`0 <= timeMs <= durationMs`, including for looping clips. Use a finite,
+positive duration and non-decreasing frame times. Repeated timestamps and
+fractional milliseconds are valid.
+
+For a 1000 ms clip, a final frame at 1000 ms passes. A frame at 1000.25 ms
+returns `invalid-value` at that frame's `timeMs` path. Before upgrading,
+correct outlying timestamps or extend the clip duration to match the intended
+timeline. See [ADR 0005](./docs/adrs/adr-0005-clip-frame-times.md).
+
 ## Package exports
 
 - palette manifest validation and construction

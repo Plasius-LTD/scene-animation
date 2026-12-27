@@ -199,7 +199,8 @@ function validateClip(clip: SceneAnimationClip, path: string, issues: SceneAnima
     valid = false;
   }
 
-  if (!isFiniteNumber(clip.durationMs) || clip.durationMs <= 0) {
+  const validDuration = isFiniteNumber(clip.durationMs) && clip.durationMs > 0;
+  if (!validDuration) {
     pushIssue(issues, {
       code: "invalid-value",
       path: `${path}.durationMs`,
@@ -235,6 +236,13 @@ function validateClip(clip: SceneAnimationClip, path: string, issues: SceneAnima
           code: "invalid-type",
           path: `${framePath}.timeMs`,
           message: "frame timeMs must be non-negative number.",
+        });
+        valid = false;
+      } else if (validDuration && frame.timeMs > clip.durationMs) {
+        pushIssue(issues, {
+          code: "invalid-value",
+          path: `${framePath}.timeMs`,
+          message: "frame timeMs must not exceed clip durationMs.",
         });
         valid = false;
       }
