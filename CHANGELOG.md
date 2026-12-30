@@ -9,7 +9,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Resolve uniform pose indices without a renderer, clock or content keys. This keeps timing deterministic and leaves clip selection with the host.
 
 - **Changed**
   - (placeholder)

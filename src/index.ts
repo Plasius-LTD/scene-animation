@@ -46,3 +46,4 @@ export {
   validateSceneAnimationPlaybackState,
 } from "./validation.js";
 export { toPlaybackFallback } from "./resolve.js";
+export { resolveDiscreteSample } from "./sample.js";

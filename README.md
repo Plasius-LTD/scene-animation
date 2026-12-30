@@ -86,3 +86,9 @@ artifact or release gates. Missing/disabled flag state retains containment.
 Rollback disables the affected workflow/channel and retains a known clean release;
 it never restores hosted CI, private records, token publication or a removed version.
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+### Uniform pose clips
+
+Use `resolveDiscreteSample(elapsed, duration, count, mode)` from the package root for uniformly timed, discrete poses. Supply finite nonnegative elapsed time and a finite positive duration in the same units, and 1–65,536 samples. Each interval includes its start and excludes its end. The default `"loop"` wraps at the end. `"hold"` retains the last pose after completion. Invalid inputs throw RangeError.
+
+For example, `resolveDiscreteSample(1.25, 2, 8)` selects index 5. The host selects the action, owns its clock and maps that index to authored pose and socket data. Use a single sample for a static hold. This API does not evaluate a skeleton or nonuniform keyframes.
