@@ -7,3 +7,5 @@
 - [ADR-0004: Trusted self-hosted CI](./adr-0004-trusted-self-hosted-ci.md)
 - [ADR 0005: Scene clip frame times](./adr-0005-clip-frame-times.md)
 - [ADR-0006 uniform-clip-timing](./adr-0006-uniform-clip-timing.md)
+
+- [ADR 0007: Indexed native pose clips](./adr-0007-indexed-native-pose-clips.md)

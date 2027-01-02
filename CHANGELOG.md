@@ -9,7 +9,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Expand bounded indexed discrete animation streams into independent native Float32 poses while retaining per-corner signed normals and welded motion point positions (#60).
 
 - **Changed**
   - (placeholder)

@@ -47,3 +47,4 @@ export {
 } from "./validation.js";
 export { toPlaybackFallback } from "./resolve.js";
 export { resolveDiscreteSample } from "./sample.js";
+export { expandIndexedPoseClip, MAX_INDEXED_POSE_BYTES, type IndexedPoseClipInput, type IndexedPoseFrame } from "./indexed-pose.js";
