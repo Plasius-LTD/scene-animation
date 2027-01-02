@@ -92,3 +92,32 @@ it never restores hosted CI, private records, token publication or a removed ver
 Use `resolveDiscreteSample(elapsed, duration, count, mode)` from the package root for uniformly timed, discrete poses. Supply finite nonnegative elapsed time and a finite positive duration in the same units, and 1–65,536 samples. Each interval includes its start and excludes its end. The default `"loop"` wraps at the end. `"hold"` retains the last pose after completion. Invalid inputs throw RangeError.
 
 For example, `resolveDiscreteSample(1.25, 2, 8)` selects index 5. The host selects the action, owns its clock and maps that index to authored pose and socket data. Use a single sample for a static hold. This API does not evaluate a skeleton or nonuniform keyframes.
+
+
+### Indexed native pose clips
+
+`expandIndexedPoseClip(source, maxDecodedBytes?)` prepares already admitted,
+frame-major indexed pose data without evaluating skeletal animation. Supply
+`frameCount` and `pointCount` (each 1–65,536), a packed `Float32Array` of
+XYZ point positions, a `Uint16Array` mapping each mesh vertex to its welded
+point, and a packed `Int8Array` of signed normal XYZ components per vertex
+per frame. The helper copies raw normal components without normalizing them,
+so different per-corner normals remain independent even when corners share a
+motion point. Returned Float32 arrays are consumer-owned, independent across
+frames and from sources. Select one with `resolveDiscreteSample` and submit it
+through the existing prepared native geometry API with authored indices,
+materials and transforms.
+
+```ts
+const poses = expandIndexedPoseClip({ frameCount, pointCount, positions, binding, normals });
+const pose = poses[resolveDiscreteSample(elapsed, duration, poses.length, "hold")];
+```
+
+Invalid dimensions, non-finite motion, out-of-range bindings, malformed stream
+shapes, or SharedArrayBuffer-backed streams fail before output allocation. Both
+source bytes and expanded output bytes have independent 64 MiB hard ceilings;
+the caller may tighten `maxDecodedBytes` for output. Output byte count is
+`frameCount * binding.length * 3 * 2 * 4`. No source fetching, compression,
+provenance checks, skin interpolation, collision or GPU allocation is performed.
+Host admission and asset integrity remain the existing consumer's responsibility.
+See [ADR 0007](docs/adrs/adr-0007-indexed-native-pose-clips.md).
