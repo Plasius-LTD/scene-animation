@@ -9,6 +9,20 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.4.0] - 2027-01-02
+
+- **Added**
   - Expand bounded indexed discrete animation streams into independent native Float32 poses while retaining per-corner signed normals and welded motion point positions (#60).
 
 - **Changed**
@@ -301,7 +315,7 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-[Unreleased]: https://github.com/Plasius-LTD/scene-animation/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/scene-animation/compare/v0.4.0...HEAD
 
 
 [0.1.3]: https://github.com/Plasius-LTD/scene-animation/releases/tag/v0.1.3
@@ -321,3 +335,4 @@ The format is based on **[Keep a Changelog](https://keepachangelog.com/en/1.1.0/
 [0.1.17]: https://github.com/Plasius-LTD/scene-animation/releases/tag/v0.1.17
 [0.2.0]: https://github.com/Plasius-LTD/scene-animation/releases/tag/v0.2.0
 [0.3.0]: https://github.com/Plasius-LTD/scene-animation/releases/tag/v0.3.0
+[0.4.0]: https://github.com/Plasius-LTD/scene-animation/releases/tag/v0.4.0
